@@ -30,3 +30,10 @@ python ch04_cnn/project/sentiment_textcnn.py predict --text "這本書寫得真�
 
 1. **卷積核就是 n-gram 偵測器**。kernel_size=3 的 Conv1d，就是在找三字詞組。
 2. **殘差連接第一次登場**。`x = x + F(x)`，之後第 5、7、12 章還會出現三次。
+
+---
+
+## 驗收
+
+讀完這一章、跑完專案之後，做一次 [習題.md](習題.md)。
+題目附提示與解答，標示 **【動手】** 的請實際跑程式驗證。

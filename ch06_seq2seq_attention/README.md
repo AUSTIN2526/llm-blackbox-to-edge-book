@@ -32,3 +32,10 @@ python ch06_seq2seq_attention/project/translator.py attention --text "3 1 4"
 1. **資訊瓶頸**：一個 context vector 裝不下一整句話。
 2. **Attention 的本質是查字典**：用 Q 去比對每個 K，得到權重，再去加權平均 V。
    這條 `softmax(QK^T/√d)V` 到了第 7 章一個字都不會變，只是 Q/K/V 全部來自同一句話。
+
+---
+
+## 驗收
+
+讀完這一章、跑完專案之後，做一次 [習題.md](習題.md)。
+題目附提示與解答，標示 **【動手】** 的請實際跑程式驗證。

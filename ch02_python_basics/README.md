@@ -38,3 +38,10 @@ python -m ch02_python_basics.src.oop
 python -m ch02_python_basics.src.dataflow
 python ch02_python_basics/project/mini_pipeline.py --demo
 ```
+
+---
+
+## 驗收
+
+讀完這一章、跑完專案之後，做一次 [習題.md](習題.md)。
+題目附提示與解答，標示 **【動手】** 的請實際跑程式驗證。

@@ -14,9 +14,14 @@
 | `notebooks/` | **教學用 Jupyter Notebook**，一格一格跑，中間穿插講解 | 第一次學這一章，從這裡開始 |
 | `src/` | **正式的 `.py` 實作模組**，可以被 import、可以直接 `python -m` 執行 | 想抄到自己專案裡用，複製這裡 |
 | `project/` | **章末專案實作**，一個完整可交付的小專案 | 學完想驗收自己會不會，做這個 |
+| `習題.md` | **習題與解答**，附提示，標示【動手】的要實際跑 | 想確認自己真的懂了 |
 
 ```
 llm-book-code/
+├── setup_check.py              # 環境健康檢查
+├── run_all.py                  # ★ 一鍵煙霧測試，確認全書程式都跑得起來
+├── 學習地圖.md                  # 主線索引、學習路線、問題對照表
+├── 速查表.md                    # ★ 公式 / 形狀 / API / 超參數 / 除錯
 ├── common/                     # 全書共用工具（隨機種子、裝置偵測、計時）
 ├── ch01_environment/           # 第 1 章　安裝 Python 與 pip，建立你的 AI 實驗室
 ├── ch02_python_basics/         # 第 2 章　Python 基礎
@@ -41,15 +46,25 @@ llm-book-code/
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
-# 2. 裝套件
-pip install -r requirements.txt
+# 2. 裝套件（推薦這個方式，之後 import 不用改 sys.path）
+pip install -e ".[all]"
+#   只想跑第 1~7 章：pip install -e .
+#   加上 HF 模型：   pip install -e ".[hf]"
+#   加上微調工具：   pip install -e ".[finetune]"
+#   或用傳統方式：   pip install -r requirements.txt
 
 # 3. 健康檢查（會印出 PyTorch 版本、有沒有 GPU）
 python setup_check.py
 
-# 4. 打開 Notebook
+# 4. ★ 煙霧測試，確認全書程式都跑得起來
+python run_all.py
+
+# 5. 打開 Notebook
 jupyter lab
 ```
+
+> `pip install -e .` 會把每一章註冊成 package，
+> 之後 `from ch07_transformer.src.attention import ...` 在任何目錄下都能用。
 
 沒有 GPU 也沒關係。第 1 到 9 章全部可以在 CPU 上跑完，第 10 到 12 章我都準備了 `--tiny` 模式，用極小的模型跑通流程。
 
@@ -104,7 +119,20 @@ jupyter lab
 
 ---
 
+## 驗收與練習
+
+| 想做什麼 | 去哪裡 |
+|---|---|
+| 確認環境沒問題 | `python setup_check.py` |
+| 確認全書程式都能跑 | `python run_all.py`（加 `--with-hf` 連下載模型的一起跑）|
+| 只測某幾章 | `python run_all.py --ch 3 7 10` |
+| 查公式 / API / 超參數 | [速查表.md](速查表.md) |
+| 找主線、學習路線 | [學習地圖.md](學習地圖.md) |
+| 檢驗自己懂了沒 | 各章的 `習題.md` |
+
+---
+
 ## 授權
 
-程式碼採 MIT License，可自由用於學習與商業專案。
-書籍內文著作權仍屬作者所有。
+程式碼採 [MIT License](LICENSE)，可自由用於學習與商業專案。
+書籍內文、圖表與文字內容之著作權仍屬作者所有。

@@ -33,3 +33,10 @@ python ch07_transformer/project/build_transformer.py ablation   # 拿掉某個�
 > $\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$
 >
 > 這條式子跟第 6 章的一模一樣，差別只在於 Q、K、V 全部來自同一句話。
+
+---
+
+## 驗收
+
+讀完這一章、跑完專案之後，做一次 [習題.md](習題.md)。
+題目附提示與解答，標示 **【動手】** 的請實際跑程式驗證。

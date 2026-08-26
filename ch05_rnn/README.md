@@ -31,3 +31,10 @@ python ch05_rnn/project/rnn_compare.py     # RNN vs LSTM vs GRU
 > LSTM 的 `C_t = f⊙C_{t-1} + i⊙g` 裡那個加號，
 > 跟第 4 章 ResNet 的 `x + F(x)`、第 7 章 Transformer 的 `x = x + Attention(x)`，
 > 是**同一個東西**：給梯度一條不被連乘吃掉的路。
+
+---
+
+## 驗收
+
+讀完這一章、跑完專案之後，做一次 [習題.md](習題.md)。
+題目附提示與解答，標示 **【動手】** 的請實際跑程式驗證。

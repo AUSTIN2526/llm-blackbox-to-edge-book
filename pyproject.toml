@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-book-code"
+version = "1.0.0"
+description = "《從零開始讀懂大型語言模型》全書配套程式碼"
+readme = "README.md"
+requires-python = ">=3.9,<3.13"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy>=1.24.0",
+    "torch>=2.2.0",
+]
+
+[project.optional-dependencies]
+# pip install -e ".[hf]"      第 8 章之後需要
+hf = [
+    "transformers>=4.40.0",
+    "datasets>=2.18.0",
+    "tokenizers>=0.19.0",
+]
+# pip install -e ".[finetune]"  第 11、12 章需要
+finetune = [
+    "peft>=0.10.0",
+    "accelerate>=0.29.0",
+    "trl>=0.8.0",
+]
+# pip install -e ".[viz]"     畫圖與 Notebook
+viz = [
+    "matplotlib>=3.7.0",
+    "jupyterlab>=4.0.0",
+    "ipywidgets>=8.0.0",
+    "tqdm>=4.66.0",
+    "scikit-learn>=1.3.0",
+]
+# pip install -e ".[all]"     全部裝起來
+all = [
+    "transformers>=4.40.0", "datasets>=2.18.0", "tokenizers>=0.19.0",
+    "peft>=0.10.0", "accelerate>=0.29.0", "trl>=0.8.0",
+    "matplotlib>=3.7.0", "jupyterlab>=4.0.0", "ipywidgets>=8.0.0",
+    "tqdm>=4.66.0", "scikit-learn>=1.3.0",
+]
+
+[tool.setuptools]
+# 每一章都是一個 package，加上共用的 common
+packages = [
+    "common",
+    "ch01_environment", "ch01_environment.src", "ch01_environment.project",
+    "ch02_python_basics", "ch02_python_basics.src", "ch02_python_basics.project",
+    "ch03_dnn", "ch03_dnn.src", "ch03_dnn.project",
+    "ch04_cnn", "ch04_cnn.src", "ch04_cnn.project",
+    "ch05_rnn", "ch05_rnn.src", "ch05_rnn.project",
+    "ch06_seq2seq_attention", "ch06_seq2seq_attention.src", "ch06_seq2seq_attention.project",
+    "ch07_transformer", "ch07_transformer.src", "ch07_transformer.project",
+    "ch08_bert_gpt", "ch08_bert_gpt.src", "ch08_bert_gpt.project",
+    "ch09_tokenizer_embedding", "ch09_tokenizer_embedding.src", "ch09_tokenizer_embedding.project",
+    "ch10_modern_llm", "ch10_modern_llm.src", "ch10_modern_llm.project",
+    "ch11_alignment", "ch11_alignment.src", "ch11_alignment.project",
+    "ch12_lora", "ch12_lora.src", "ch12_lora.project",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

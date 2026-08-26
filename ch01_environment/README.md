@@ -30,3 +30,10 @@ python ch01_environment/project/lab_report.py    # 產出 Markdown 報告
 - PyTorch 裝好了，而且看得到（或看不到）GPU
 - `from transformers import pipeline` 這一行真的能跑出結果
 - 為什麼「能不自己寫迴圈，就不要自己寫迴圈」
+
+---
+
+## 驗收
+
+讀完這一章、跑完專案之後，做一次 [習題.md](習題.md)。
+題目附提示與解答，標示 **【動手】** 的請實際跑程式驗證。

@@ -34,3 +34,10 @@ python ch09_tokenizer_embedding/project/semantic_search.py search --q "怎麼微
 - 為什麼中文比英文貴？（同樣的意思，token 數多兩三倍）
 - `##ing` 那兩個井字號是什麼意思？
 - 為什麼直接拿 `[CLS]` 當句向量效果很差？
+
+---
+
+## 驗收
+
+讀完這一章、跑完專案之後，做一次 [習題.md](習題.md)。
+題目附提示與解答，標示 **【動手】** 的請實際跑程式驗證。
