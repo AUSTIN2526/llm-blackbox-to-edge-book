@@ -1,16 +1,110 @@
-# 書籍範例程式碼
+# 從零開始讀懂大型語言模型｜書籍配套程式碼
 
-本 repo 依照書籍章節整理範例程式碼，各章節資料夾如下：
+> 本 Repository 是《從零開始讀懂大型語言模型》全 12 章的完整配套程式碼。
+> 書中出現的是精簡片段，這裡是**可以直接跑起來**的完整版本。
 
-- [第 1 章　安裝 Python 與 pip，建立你的 AI 實驗室](./ch01-%E5%AE%89%E8%A3%9DPython%E8%88%87pip)
-- [第 2 章　Python 基礎：只學你之後真的會用到的那些](./ch02-Python%E5%9F%BA%E7%A4%8E)
-- [第 3 章　深度神經網路：從一顆神經元（Neuron）開始蓋起](./ch03-%E6%B7%B1%E5%BA%A6%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF)
-- [第 4 章　卷積神經網路：讓模型學會抓住局部特徵](./ch04-%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF)
-- [第 5 章　循環神經網路：讓模型長出記憶](./ch05-%E5%BE%AA%E7%92%B0%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF)
-- [第 6 章　Seq2Seq 與 Attention：讓模型學會回頭看](./ch06-Seq2Seq%E8%88%87Attention)
-- [第 7 章　Transformer：現代大型語言模型的地基](./ch07-Transformer)
-- [第 8 章　BERT 與 GPT：從論文走進原始碼](./ch08-BERT%E8%88%87GPT)
-- [第 9 章　斷詞與詞嵌入：文字究竟怎麼變成數字](./ch09-%E6%96%B7%E8%A9%9E%E8%88%87%E8%A9%9E%E5%B5%8C%E5%85%A5)
-- [第 10 章　現代大型語言模型：LLaMA 與 Qwen 的技術解析](./ch10-%E7%8F%BE%E4%BB%A3%E5%A4%A7%E5%9E%8B%E8%AA%9E%E8%A8%80%E6%A8%A1%E5%9E%8B)
-- [第 11 章　對齊：從會接話到會聽話](./ch11-%E5%B0%8D%E9%BD%8A)
-- [第 12 章　LoRA：讓一張顯示卡也能微調大模型](./ch12-LoRA%E5%BE%AE%E8%AA%BF)
+---
+
+## 這個專案長什麼樣子
+
+每一章都是一個獨立資料夾，資料夾裡固定有三樣東西：
+
+| 資料夾 | 用途 | 你該怎麼用 |
+|---|---|---|
+| `notebooks/` | **教學用 Jupyter Notebook**，一格一格跑，中間穿插講解 | 第一次學這一章，從這裡開始 |
+| `src/` | **正式的 `.py` 實作模組**，可以被 import、可以直接 `python -m` 執行 | 想抄到自己專案裡用，複製這裡 |
+| `project/` | **章末專案實作**，一個完整可交付的小專案 | 學完想驗收自己會不會，做這個 |
+
+```
+llm-book-code/
+├── common/                     # 全書共用工具（隨機種子、裝置偵測、計時）
+├── ch01_environment/           # 第 1 章　安裝 Python 與 pip，建立你的 AI 實驗室
+├── ch02_python_basics/         # 第 2 章　Python 基礎
+├── ch03_dnn/                   # 第 3 章　深度神經網路
+├── ch04_cnn/                   # 第 4 章　卷積神經網路
+├── ch05_rnn/                   # 第 5 章　循環神經網路
+├── ch06_seq2seq_attention/     # 第 6 章　Seq2Seq 與 Attention
+├── ch07_transformer/           # 第 7 章　Transformer
+├── ch08_bert_gpt/              # 第 8 章　BERT 與 GPT
+├── ch09_tokenizer_embedding/   # 第 9 章　斷詞與詞嵌入
+├── ch10_modern_llm/            # 第 10 章　現代大型語言模型
+├── ch11_alignment/             # 第 11 章　對齊
+└── ch12_lora/                  # 第 12 章　LoRA
+```
+
+---
+
+## 五分鐘啟動
+
+```bash
+# 1. 建立虛擬環境（第 1 章講過的那個「開一個房間」）
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+
+# 2. 裝套件
+pip install -r requirements.txt
+
+# 3. 健康檢查（會印出 PyTorch 版本、有沒有 GPU）
+python setup_check.py
+
+# 4. 打開 Notebook
+jupyter lab
+```
+
+沒有 GPU 也沒關係。第 1 到 9 章全部可以在 CPU 上跑完，第 10 到 12 章我都準備了 `--tiny` 模式，用極小的模型跑通流程。
+
+---
+
+## 學習地圖
+
+完整的主線索引、四條學習路線、「遇到問題該翻哪一章」對照表，見 [學習地圖.md](學習地圖.md)。
+
+## 建議的學習路線
+
+**路線 A｜完全新手（照書順序）**
+`ch01 → ch02 → ch03 → ch04 → ch05 → ch06 → ch07 → ch08 → ch09 → ch10 → ch11 → ch12`
+
+**路線 B｜已經會 Python，只想懂 LLM**
+`ch03（複習梯度）→ ch06（Attention）→ ch07（Transformer）→ ch09（Tokenizer）→ ch10 → ch12`
+
+**路線 C｜只想馬上微調一個模型**
+`ch12 → 卡住再回頭查 ch07 / ch09`
+
+---
+
+## 每章的專案一覽
+
+| 章 | 章末專案 | 產出 |
+|---|---|---|
+| 1 | 環境健檢報告產生器 | 一份 Markdown 環境報告 |
+| 2 | 迷你資料前處理流水線 | 可串接的 pipeline 工具 |
+| 3 | 純 NumPy 手刻 DNN vs PyTorch 對照 | 訓練曲線 + 梯度驗證 |
+| 4 | TextCNN 情感分類器 | 可預測的分類模型 |
+| 5 | LSTM／GRU 情感分類器（含變長序列） | 三種 RNN 的公平比較 |
+| 6 | 帶 Attention 的 Seq2Seq 翻譯器 | 注意力熱力圖 |
+| 7 | 從零蓋一個 Transformer（Encoder + Decoder） | 可訓練的完整模型 |
+| 8 | HF 原始碼解剖工具箱 | 手算結果 vs HF 輸出比對 |
+| 9 | 訓練自己的 BPE Tokenizer + 迷你向量搜尋 | 自製 tokenizer + 語意搜尋 |
+| 10 | 手刻 RMSNorm / SwiGLU / RoPE / GQA 並蓋一個 Mini-LLaMA | 現代架構模型 |
+| 11 | 獎勵模型 + DPO 完整訓練迴圈 | 對齊前後的輸出比較 |
+| 12 | 從零 LoRA + PEFT 實戰 + 合併部署 | 可上線的 LoRA adapter |
+
+---
+
+## 常見問題
+
+**Q：跑到一半說 CUDA out of memory？**
+把 `--batch-size` 調小，或加 `--tiny`。第 12 章另外提供 `--load-in-4bit`。
+
+**Q：下載 Hugging Face 模型很慢？**
+設定鏡像站：`export HF_ENDPOINT=https://hf-mirror.com`
+
+**Q：Notebook 裡 import 不到 `common`？**
+每本 Notebook 開頭都有一格 `sys.path` 設定，記得從第一格開始跑。
+
+---
+
+## 授權
+
+程式碼採 MIT License，可自由用於學習與商業專案。
+書籍內文著作權仍屬作者所有。
